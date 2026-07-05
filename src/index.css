@@ -1,0 +1,342 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Luxury Watch Theme - Light Mode */
+    --background: 30 15% 97%;
+    --foreground: 30 10% 8%;
+
+    --card: 30 20% 99%;
+    --card-foreground: 30 10% 8%;
+
+    --popover: 30 20% 99%;
+    --popover-foreground: 30 10% 8%;
+
+    --primary: 40 65% 45%;
+    --primary-foreground: 30 10% 98%;
+
+    --secondary: 30 8% 92%;
+    --secondary-foreground: 30 10% 15%;
+
+    --muted: 30 10% 94%;
+    --muted-foreground: 30 8% 45%;
+
+    --accent: 40 50% 50%;
+    --accent-foreground: 30 10% 8%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 15% 88%;
+    --input: 30 15% 88%;
+    --ring: 40 65% 45%;
+
+    --radius: 0.5rem;
+
+    /* Custom Luxury Colors */
+    --gold: 40 65% 50%;
+    --gold-light: 40 50% 65%;
+    --gold-dark: 40 70% 35%;
+    --champagne: 40 30% 85%;
+    --ivory: 40 30% 96%;
+    --charcoal: 30 10% 15%;
+    --obsidian: 30 15% 8%;
+
+    /* Glassmorphism */
+    --glass-bg: 30 20% 99% / 0.7;
+    --glass-border: 30 15% 85% / 0.5;
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(40, 65%, 50%), hsl(40, 70%, 40%));
+    --gradient-dark: linear-gradient(180deg, hsl(30, 15%, 8%), hsl(30, 10%, 15%));
+    --gradient-hero: linear-gradient(135deg, hsl(30, 15%, 5%) 0%, hsl(30, 10%, 12%) 100%);
+
+    /* Shadows */
+    --shadow-luxury: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+    --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.06);
+    --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.12);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 30 15% 6%;
+    --foreground: 30 10% 95%;
+
+    --card: 30 12% 10%;
+    --card-foreground: 30 10% 95%;
+
+    --popover: 30 12% 10%;
+    --popover-foreground: 30 10% 95%;
+
+    --primary: 40 65% 50%;
+    --primary-foreground: 30 15% 6%;
+
+    --secondary: 30 10% 18%;
+    --secondary-foreground: 30 10% 90%;
+
+    --muted: 30 10% 20%;
+    --muted-foreground: 30 8% 60%;
+
+    --accent: 40 50% 55%;
+    --accent-foreground: 30 15% 6%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 10% 20%;
+    --input: 30 10% 20%;
+    --ring: 40 65% 50%;
+
+    --glass-bg: 30 12% 10% / 0.8;
+    --glass-border: 30 10% 25% / 0.5;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    @apply tracking-tight;
+  }
+}
+
+@layer components {
+  /* Glassmorphism */
+  .glass {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: var(--glass-shadow);
+  }
+
+  .glass-dark {
+    background: hsla(30, 15%, 8%, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid hsla(40, 65%, 50%, 0.1);
+  }
+
+  /* Gold text gradient */
+  .text-gold-gradient {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Luxury button styles */
+  .btn-luxury {
+    @apply relative overflow-hidden px-8 py-4 font-medium tracking-wider uppercase text-sm;
+    background: var(--gradient-gold);
+    color: hsl(var(--obsidian));
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .btn-luxury::before {
+    content: '';
+    @apply absolute inset-0 opacity-0;
+    background: linear-gradient(135deg, hsla(40, 70%, 60%, 1), hsla(40, 65%, 45%, 1));
+    transition: opacity 0.4s ease;
+  }
+
+  .btn-luxury:hover::before {
+    @apply opacity-100;
+  }
+
+  .btn-luxury span {
+    @apply relative z-10;
+  }
+
+  .btn-luxury:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 35px hsla(40, 65%, 45%, 0.3);
+  }
+
+  /* Outline luxury button */
+  .btn-luxury-outline {
+    @apply relative px-8 py-4 font-medium tracking-wider uppercase text-sm border-2;
+    border-color: hsl(var(--gold));
+    color: hsl(var(--gold));
+    background: transparent;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .btn-luxury-outline:hover {
+    background: hsl(var(--gold));
+    color: hsl(var(--obsidian));
+    transform: translateY(-2px);
+  }
+
+  /* Card luxury */
+  .card-luxury {
+    @apply relative overflow-hidden;
+    background: hsl(var(--card));
+    box-shadow: var(--shadow-card);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .card-luxury:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  /* Hero gradient overlay */
+  .hero-overlay {
+    background: linear-gradient(
+      to right,
+      hsla(30, 15%, 5%, 0.95) 0%,
+      hsla(30, 15%, 5%, 0.7) 50%,
+      hsla(30, 15%, 5%, 0.3) 100%
+    );
+  }
+
+  /* Animated underline */
+  .link-underline {
+    @apply relative;
+  }
+
+  .link-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-px;
+    background: hsl(var(--gold));
+    transition: width 0.3s ease;
+  }
+
+  .link-underline:hover::after {
+    @apply w-full;
+  }
+
+  /* Scroll animation */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .stagger-1 { animation-delay: 0.1s; }
+  .stagger-2 { animation-delay: 0.2s; }
+  .stagger-3 { animation-delay: 0.3s; }
+  .stagger-4 { animation-delay: 0.4s; }
+
+  /* Infinite hero zoom */
+  @keyframes hero-zoom {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.08);
+    }
+  }
+
+  .animate-hero-zoom {
+    animation: hero-zoom 15s ease-in-out infinite;
+    transform-origin: center center;
+    will-change: transform;
+  }
+
+  /* Image zoom on hover */
+  .img-zoom {
+    @apply overflow-hidden;
+  }
+
+  .img-zoom img {
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .img-zoom:hover img {
+    transform: scale(1.08);
+  }
+
+  /* WhatsApp floating button */
+  .whatsapp-float {
+    @apply fixed z-50 flex items-center justify-center rounded-full shadow-lg;
+    bottom: 24px;
+    right: 24px;
+    width: 60px;
+    height: 60px;
+    background: #25D366;
+    transition: all 0.3s ease;
+  }
+
+  .whatsapp-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+  }
+
+  /* Stock indicator */
+  .stock-low {
+    @apply text-amber-600;
+  }
+
+  .stock-out {
+    @apply text-red-500;
+  }
+
+  /* Loading shimmer */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--muted)) 0%,
+      hsl(var(--background)) 50%,
+      hsl(var(--muted)) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--gold) / 0.5);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--gold));
+}
